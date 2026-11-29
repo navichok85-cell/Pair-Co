@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pair &amp; Co — кроссовки</title>
+<meta name="description" content="Pair &amp; Co — кроссовки с доставкой по Приднестровью. Выберите размер и оформите заказ за минуту.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pair &amp; Co — кроссовки"><meta property="og:description" content="Кроссовки с доставкой по Приднестровью. Выберите размер и оформите заказ за минуту.">
+<meta name="theme-color" content="#0b0b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pair &amp; Co">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eeedea;--surface:#fff;--ink:#101114;--muted:#6b6e75;--line:#d9d8d3;--accent:#b3122f;--accent-ink:#fff;--hero:#15161a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1013;--surface:#1a1b20;--ink:#f0efec;--muted:#999ca4;--line:#2b2d34;--accent:#e0344f;--hero:#1a1b20}}
+:root[data-theme="dark"]{--bg:#0f1013;--surface:#1a1b20;--ink:#f0efec;--muted:#999ca4;--line:#2b2d34;--accent:#e0344f;--hero:#1a1b20}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.04em}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+.hero{background:var(--hero);color:#f3f2ef}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding-top:clamp(32px,6vw,72px);padding-bottom:clamp(32px,6vw,72px)}
+.hero h1{font:900 clamp(40px,6.4vw,92px)/.95 Archivo,sans-serif;letter-spacing:-.045em;margin:0}
+.hero p{color:#b5b6bc;max-width:44ch;font-size:18px;margin:20px 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 28px;font-weight:600;text-decoration:none}
+.stage{position:relative;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:#2a2c34}
+.stage svg{position:relative;width:112%;transform:rotate(-8deg);filter:drop-shadow(0 28px 22px rgba(0,0,0,.45))}
+.tag{position:absolute;right:0;bottom:6%;text-align:right;font-size:14px;color:#b5b6bc}
+.tag b{display:block;font:800 20px Archivo,sans-serif;color:#fff}
+.bar{display:flex;gap:28px;flex-wrap:wrap;padding:16px 0;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;padding:16px 0 72px}
+.card{display:flex;flex-direction:column}
+.pic{background:var(--t);border-radius:16px;aspect-ratio:1/.82;display:grid;place-items:center;overflow:hidden}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pic{background:color-mix(in srgb,var(--t) 20%,#1a1b20)}}
+:root[data-theme="dark"] .pic{background:color-mix(in srgb,var(--t) 20%,#1a1b20)}
+.pic svg{width:88%;transition:transform .3s}
+.card:hover .pic svg{transform:rotate(-6deg) scale(1.05)}
+@media (prefers-reduced-motion:reduce){.pic svg,aside{transition:none!important}.card:hover .pic svg{transform:none}}
+.ph{display:grid;place-items:center;align-content:center;gap:4px;text-align:center;color:var(--muted);font-size:14px}.ph span{font:800 24px Archivo,sans-serif;color:var(--ink)}
+.info{padding:14px 2px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.brand{color:var(--muted);font-size:14px}
+.name{font:800 21px/1.15 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+.price{font:600 18px Inter,sans-serif}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.size{min-width:42px;min-height:36px;border:1px solid var(--line);background:var(--surface);border-radius:8px}
+.size[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.add{border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:12px;font-weight:600;width:100%}
+.msg{min-height:20px;font-size:14px;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9}
+.scrim.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+aside.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:800 22px Archivo,sans-serif}
+.x{border:0;background:none;font-size:28px;line-height:1}
+.body{flex:1;overflow:auto;padding:16px 20px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row small{color:var(--muted);display:block}
+.rm{border:0;background:none;color:var(--muted);text-decoration:underline;padding:0}
+.empty{color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:18px}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.err{color:#d23b3b;font-size:14px;min-height:18px}
+.size.out{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.soldout{font:800 16px Archivo,sans-serif;color:var(--accent);padding:8px 0}
+.add[disabled]{opacity:.5;cursor:not-allowed;filter:none;transform:none}
+.rcimg{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin:12px 0}
+.rc{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0}
+.done h3{font:800 24px Archivo,sans-serif;margin:0 0 8px}
+.done a{color:var(--accent);font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1}.stage svg{width:100%}}
+.logo{font:900 28px/1 Archivo,sans-serif;letter-spacing:-.05em}
+.logo i{font-style:normal;color:var(--accent)}
+header{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 86%,transparent)}
+.cartbtn{background:var(--accent);color:var(--accent-ink)}
+.hero{background:radial-gradient(900px 420px at 85% 10%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 60%),#0f1013;position:relative;overflow:hidden}
+.hero::after{content:"P&C";position:absolute;right:-2%;bottom:-18%;font:900 clamp(200px,34vw,520px)/1 Archivo,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.08);letter-spacing:-.06em;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(56px,10vw,128px);padding-bottom:clamp(56px,10vw,128px)}
+.hero h1{font-size:clamp(44px,8.4vw,124px);line-height:.9;max-width:12ch}
+.hero p{max-width:40ch;color:#c4c5cb}
+.cta{padding:16px 32px;font-size:17px;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.mq{background:var(--accent);color:var(--accent-ink);overflow:hidden;white-space:nowrap;padding:14px 0}
+.mqt{display:inline-flex;gap:40px;animation:mq 34s linear infinite;padding-left:40px}
+.mqt span{font:800 20px Archivo,sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:40px}
+.mqt span::after{content:"";width:10px;height:10px;background:currentColor;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:36px 0;border-bottom:1px solid var(--line)}
+.bar div{color:var(--muted);font-size:15px}
+.bar b{display:block;font:800 18px Archivo,sans-serif;color:var(--ink);margin-bottom:4px}
+.sec{font:900 clamp(32px,5vw,56px)/1 Archivo,sans-serif;letter-spacing:-.04em;margin:48px 0 0}
+.chip{padding:9px 20px}
+.grid{gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.pic{position:relative;border-radius:0;aspect-ratio:1/.85;background:linear-gradient(150deg,color-mix(in srgb,var(--t) 65%,#fff),var(--t))}
+.ph{position:absolute;inset:0;display:block;text-align:left;padding:22px}
+.ph span{display:block;font:800 15px Archivo,sans-serif;color:var(--ink)}
+.ph::before{content:attr(data-m);position:absolute;right:-6%;bottom:-22%;font:900 clamp(180px,22vw,260px)/1 Archivo,sans-serif;color:color-mix(in srgb,var(--ink) 9%,transparent);letter-spacing:-.06em}
+.ph em{position:absolute;left:22px;bottom:18px;font-style:normal;font-size:13px;color:var(--muted)}
+.info{padding:18px 20px 20px;gap:10px}
+.name{font-size:22px}
+.price{font:800 22px Archivo,sans-serif;letter-spacing:-.02em}
+.size{border-radius:999px;min-width:44px}
+.size:hover{border-color:var(--ink)}
+.add{padding:14px;border-radius:12px;transition:filter .2s,transform .2s}
+.add:hover{filter:brightness(1.12);transform:translateY(-1px)}
+footer{background:#0f1013;color:#b5b6bc;padding:48px 0 40px;border:0}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.fg b{display:block;color:#fff;font:800 16px Archivo,sans-serif;margin-bottom:8px}
+.fg p{margin:0;font-size:14px}
+.fg .logo{color:#fff}
+.fine{margin-top:32px;padding-top:20px;border-top:1px solid #2b2d34;font-size:13px}
+@media (max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bump{40%{transform:scale(1.14)}}
+.hero h1{animation:up .7s .05s both}
+.hero p{animation:up .7s .18s both}
+.cta{animation:up .7s .3s both}
+.bump{animation:bump .4s}
+button{-webkit-tap-highlight-color:transparent}
+.add:active,.size:active,.chip:active{transform:scale(.97)}
+.scrim{display:block;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.js .card{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,box-shadow .25s}
+.js .card.in{opacity:1;transform:none}
+.js .card.in:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero p,.cta,.bump{animation:none}.js .card{opacity:1;transform:none;transition:none}.scrim{transition:none}}
+@media (max-width:640px){
+ header .wrap{height:58px}.logo{font-size:24px}.cartbtn{padding:9px 14px;font-size:14px}
+ .hero::after{font-size:240px;right:-10%;bottom:-8%}
+ .cta{display:block;text-align:center}
+ .mq{padding:10px 0}.mqt span{font-size:16px}
+ .bar{grid-template-columns:1fr;gap:16px;padding:28px 0}
+ .sec{margin-top:36px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+ .chip{flex:none}
+ .grid{grid-template-columns:1fr 1fr;gap:14px;padding-bottom:48px}
+ .card{border-radius:16px}
+ .info{padding:12px;gap:8px}
+ .name,.price{font-size:17px}
+ .brand{font-size:13px}
+ .size{min-width:36px;min-height:40px;padding:0 4px;font-size:14px}
+ .sizes{gap:5px}
+ .add{padding:12px 8px;font-size:14px}
+ .ph{padding:14px}.ph::before{font-size:150px}.ph em{left:14px;bottom:12px}
+ .fg{grid-template-columns:1fr}
+}
+.pm{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.pm[hidden]{display:none}
+.pmp{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 48px}
+.pmt{display:flex;justify-content:space-between;align-items:center;height:64px}
+.pmb{color:var(--ink);font-weight:600;text-decoration:none}
+#pmbody{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+.pmpic{position:relative;aspect-ratio:1/.9;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--t) 40%,var(--surface))}
+.pmi{display:grid;gap:12px}
+.pmh{margin:12px 0 0;font:800 16px Archivo,sans-serif}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:8px 0 0;font-size:14px}
+.spec dt{color:var(--muted)}.spec dd{margin:0}
+.name a{color:inherit;text-decoration:none}
+.card .pic{cursor:pointer}
+@media (max-width:760px){#pmbody{grid-template-columns:1fr}}
+.pic img,.pmpic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.04)}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;z-index:2}
+.gprev{left:12px}.gnext{right:12px}
+.gcount{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.5);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;z-index:2}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.th{flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:none}
+.th.on{border-color:var(--ink)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding:8px 0 0}
+.tools input,.tools select{background:var(--surface)}
+@media (max-width:640px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}}
+.faq{padding-bottom:72px}
+.faqs{display:grid;gap:10px;margin-top:20px;max-width:820px}
+.faqs details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faqs summary{cursor:pointer;padding:16px 0;font:800 17px Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent)}
+.faqs details[open] summary::after{content:"–"}
+.faqs p{margin:0 0 16px;color:var(--muted)}
+.szt{border-collapse:collapse;margin:0 0 8px;font-size:14px;width:100%;max-width:360px}
+.szt th,.szt td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
+.szt th{color:var(--muted);font-weight:500}
+:root{--bg:#f3f2ee;--surface:#fff;--ink:#0d0e12;--muted:#6a6d75;--line:#deddd7;--accent:#5b3df5;--accent-ink:#fff;--lime:#cdf545;--hero:#0b0b14}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b12;--surface:#16161f;--ink:#f3f2ee;--muted:#9a9ba6;--line:#26262f;--accent:#8b78ff;--accent-ink:#0b0b14;--hero:#0b0b14}}
+:root[data-theme="dark"]{--bg:#0b0b12;--surface:#16161f;--ink:#f3f2ee;--muted:#9a9ba6;--line:#26262f;--accent:#8b78ff;--accent-ink:#0b0b14;--hero:#0b0b14}
+body,button,input,select,textarea{font-family:Manrope,Inter,system-ui,sans-serif}
+.logo,.hero h1,.name,.price,.sec,.ph span,.ph::before,.hero::after,.dh h2,.done h3,.pmh,.fg b,.faqs summary,.bar b,.mqt span,.soldout{font-family:Unbounded,Archivo,sans-serif}
+.logo{font-size:22px;letter-spacing:-.04em}
+.hero{background:#0b0b14}
+.hero .wrap{padding-top:clamp(72px,12vw,150px);padding-bottom:clamp(72px,12vw,150px)}
+.hero h1{font-size:clamp(34px,7vw,96px);line-height:1;letter-spacing:-.04em;font-weight:800;max-width:11ch}
+.hero p{font-size:19px}
+.cta{background:var(--lime);color:#0b0b14}
+.mq{background:var(--lime);color:#0b0b14}
+.mqt span{font-size:16px}
+.sec{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em}
+.name{font-size:16px;letter-spacing:-.02em}
+.price{font-size:18px}
+.ph span{font-size:14px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:fl 12s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:420px;height:420px;background:#5b3df5;left:-8%;top:-20%}
+.b2{width:340px;height:340px;background:#cdf545;right:12%;bottom:-25%;opacity:.3;animation-delay:-5s}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;z-index:1;right:6%;top:14%;width:clamp(96px,16vw,200px);color:#fff;animation:spin 18s linear infinite}
+.hr{display:flex;gap:10px;align-items:center}
+.tt{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1}
+.qty{display:inline-flex;align-items:center;gap:10px;margin:6px 10px 0 0}
+.qb{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.blob,.badge{animation:none}.toast{transition:none}}
+.card{position:relative}
+.fav{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#9a9ba6;font-size:20px;line-height:1;display:grid;place-items:center;transition:transform .2s,color .2s}
+.fav:hover{transform:scale(1.1)}
+.fav.on{color:#e5365b}
+.bd{position:absolute;left:12px;top:12px;z-index:2;background:var(--lime);color:#0b0b14;font:700 12px Manrope,sans-serif;padding:5px 10px;border-radius:999px}
+.bd.off{background:#0b0b14;color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.act{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+.mbar{display:none}
+@media (max-width:760px){.mbar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:7}.mbar button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:16px;padding:14px 18px;background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}body{padding-bottom:76px}.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.sim{display:grid;gap:8px}
+.sim a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.sim b{font-size:12px;color:var(--muted);grid-column:1/-1;font-weight:600}
+.sim i{font-style:normal;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Pair <i>&amp;</i> Co</div><div class="hr"><button class="tt" id="tt" aria-label="Сменить тему">◐</button><button class="cartbtn" id="open" aria-label="Открыть корзину">Корзина · <span id="cnt">0</span></button></div></div></header>
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-size="17" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cp">PAIR &amp; CO • КРОССОВКИ • ПРИДНЕСТРОВЬЕ • </textPath></text><circle cx="100" cy="100" r="26" fill="#cdf545"/><path d="M92 100h16m-6-6 6 6-6 6" stroke="#0b0b14" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="wrap">
+<div><h1>Найди свою пару</h1><p>Valentino, Gucci, Balenciaga, Nike и другие. Выбери размер, оформи заказ за минуту, а мы привезём по ПМР.</p><a class="cta" href="#catalog">Выбрать пару</a></div>
+<div class="stage" id="stage"></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div class="mqt"><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span></div></div>
+<div class="wrap">
+<div class="bar"><div><b>Доставка по ПМР</b>Курьер по Тирасполю — 50 Р.П., такси и экспресс-почта в другие города — по тарифу.</div><div><b>Оплата</b>Картой онлайн или при получении.</div><div><b>Чек в Telegram</b>После заказа сразу формируется чек-фото, его нужно отправить нам.</div></div>
+<h2 class="sec">Каталог</h2>
+<div class="filters" id="filters" role="group" aria-label="Фильтр по бренду"></div>
+<div class="tools"><input id="q" type="search" placeholder="Поиск по бренду или модели" aria-label="Поиск"><select id="sortBy" aria-label="Сортировка"><option value="">Сортировка</option><option value="asc">Сначала дешёвые</option><option value="desc">Сначала дорогие</option></select><select id="sizeF" aria-label="Размер"><option value="0">Любой размер</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select></div>
+<main class="grid" id="catalog"></main>
+</div>
+<section class="wrap faq" id="faq"><h2 class="sec">Как заказать и доставка</h2><div class="faqs">
+<details><summary>Как сделать заказ?</summary><p>Выберите размер и добавьте пару в корзину, оформите заказ и сохраните чек-фото. Отправьте его нам в Telegram @<span id="handle2"></span>, и мы подтвердим заказ.</p></details>
+<details><summary>Какая бывает доставка?</summary><p>Курьером по Тирасполю — 50 Р.П. В другие города курьер не ездит: там доставка такси или экспресс-почтой, это дороже и считается по тарифу (такси оплачивает покупатель). Способ нужно выбрать при оформлении заказа.</p></details>
+<details><summary>Как оплатить?</summary><p>Картой онлайн: после отправки чека мы пришлём данные для оплаты. Или при получении — этот вариант тоже есть в форме заказа.</p></details>
+<details><summary>Зачем нужен чек?</summary><p>Чек с номером и кодом проверки — это ваш заказ: по нему мы находим и подтверждаем покупку. Пожалуйста, не изменяйте его и отправляйте как есть.</p></details>
+<details><summary>Как подобрать размер?</summary><p>Размеры указаны по европейской сетке. Измерьте стопу в сантиметрах и сверьтесь с таблицей. Таблица ориентировочная: у разных брендов модели сидят чуть по-разному.</p><table class="szt"><tr><th>Размер (EU)</th><th>Длина стопы, см</th></tr><tr><td>38</td><td>24,0</td></tr><tr><td>39</td><td>24,7</td></tr><tr><td>40</td><td>25,3</td></tr><tr><td>41</td><td>26,0</td></tr><tr><td>42</td><td>26,7</td></tr><tr><td>43</td><td>27,3</td></tr><tr><td>44</td><td>28,0</td></tr><tr><td>45</td><td>28,7</td></tr></table></details>
+<details><summary>Что значит зачёркнутый размер?</summary><p>Этот размер раскуплен и сейчас недоступен для заказа. Если раскуплены все размеры модели, в карточке будет написано «Все раскупили».</p></details>
+</div><p style="margin:16px 0 0;color:var(--muted)">Остались вопросы? Напишите нам в Telegram.</p></section>
+<footer><div class="wrap"><div class="fg"><div><div class="logo">Pair <i>&amp;</i> Co</div><p style="margin-top:10px">Кроссовки известных брендов с доставкой по Приднестровью.</p></div><div><b>Заказ</b><p>Telegram @<span id="handle"></span></p></div><div><b>Доставка</b><p>Курьер, такси, экспресс-почта в другие города</p></div><div><b>Оплата</b><p>Картой онлайн или при получении</p></div></div><div class="fine"><span lang="ar" dir="rtl">الأسعار مذكورة بوحدات افتراضية (Р.П.)</span></div></div></footer>
+<section class="wrap" id="chk" hidden style="padding:32px 0"><h2 class="sec" style="margin-top:0">Проверка чека</h2><form id="chkf" style="max-width:420px"><label>Номер чека<input name="cno" placeholder="PC-261128-4821"></label><label>Итого, числом<input name="ctot" inputmode="numeric" placeholder="16950"></label><label>Телефон покупателя<input name="cph" placeholder="+373 777 12345"></label><button type="button" class="add" id="chkgo">Показать код</button><div id="chkout" class="msg"></div></form></section>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-label="Карточка товара"><div class="pmp"><div class="pmt"><a href="#" class="pmb">← Каталог</a><button class="cartbtn" id="open2">Корзина</button></div><div id="pmbody"></div></div></div>
+<div class="mbar" id="mbar" hidden><button id="mopen"><span id="mcnt"></span><b id="mtot"></b></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Корзина" aria-hidden="true">
+<div class="dh"><h2 id="dtitle">Корзина</h2><button class="x" id="close" aria-label="Закрыть">×</button></div>
+<div class="body" id="dbody"></div>
+<div class="foot" id="dfoot"></div>
+</aside>
+<script>
+var CUR = "Р.П.", TG = "gadlm";
+var SHIP = [
+ {name:"Курьер",label:"Курьер по Тирасполю — 50 Р.П.",fee:50,note:"Курьер доставляет только по Тирасполю. В другие города — такси или экспресс-почта (дороже, по тарифу).",short:""},
+ {name:"Такси",label:"Такси — по тарифу такси",fee:0,note:"Доставка такси: стоимость по тарифу такси, оплачивает покупатель.",short:"такси по тарифу"},
+ {name:"Экспресс-почта",label:"Экспресс-почта — в другие города",fee:0,note:"Отправка в другие города экспресс-почтой: стоимость по тарифу почты.",short:"почта по тарифу"}
+];
+/* u: верх, p: накладки, s: подошва, a: акцент, l: шнурки, ch: массивная подошва, st: шипы */
+var PRODUCTS = [
+ {id:1,brand:"Valentino",name:"Garavani Open Sneaker",price:1290,t:"#e4e1dc",u:"#f4f3ef",p:"#15161a",s:"#ffffff",a:"#15161a",l:"#15161a"},
+ {id:2,brand:"Valentino",name:"Garavani Rockstud Untitled",price:1190,sz:[39,40,41,42],t:"#ece4e2",u:"#f6f5f2",p:"#f6f5f2",s:"#ffffff",a:"#b3122f",l:"#e9e7e2",st:1},
+ {id:3,brand:"Gucci",name:"Ace с полосой Web",price:1090,t:"#dfe6e0",u:"#fbfaf7",p:"#fbfaf7",s:"#ffffff",a:"#1f7a4d",l:"#e6e4de",web:1},
+ {id:4,brand:"Balenciaga",name:"Triple S",price:1300,sz:[],t:"#dcdde2",u:"#9a9da6",p:"#15161a",s:"#e9e8e4",a:"#d94d2e",l:"#d9d9d6",ch:1},
+ {id:5,brand:"Golden Goose",name:"Super-Star",price:1150,t:"#e8e2d8",u:"#f1efe9",p:"#2a2b30",s:"#e8e2cf",a:"#2a2b30",l:"#d8d3c4"},
+ {id:6,brand:"Nike",name:"Air Force 1 ’07",price:999,sz:[40,41,43,45],t:"#e3e3e1",u:"#f7f7f5",p:"#f7f7f5",s:"#ffffff",a:"#15161a",l:"#f0efec"},
+ {id:7,brand:"Adidas",name:"Samba OG",price:1050,t:"#e9e1d6",u:"#15161a",p:"#f3f2ee",s:"#c9a77c",a:"#f3f2ee",l:"#f3f2ee"},
+ {id:8,brand:"New Balance",name:"550",price:1250,t:"#dde3ea",u:"#fafaf8",p:"#fafaf8",s:"#f1efe8",a:"#1f3b73",l:"#e4e2dc"}
+];
+var SIZES = [38,39,40,41,42,43,44,45];
+var cart = [], filter = "Все", picked = {};
+try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch (e) { cart = []; }
+function save(){ try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {} }
+function money(n){ return n.toLocaleString("ru-RU") + " " + CUR; }
+function $(id){ return document.getElementById(id); }
+function shoe(p){
+ var ch = p.ch, top = ch ? 20 : 0, sole = ch
+  ? '<path d="M10 112 Q8 92 30 90 L268 90 Q296 92 292 118 Q288 138 262 138 L40 138 Q12 138 10 112Z" fill="'+p.s+'"/><path d="M24 116 L280 116" stroke="'+p.a+'" stroke-width="6" stroke-linecap="round"/>'
+  : '<path d="M14 108 Q12 96 28 95 L268 95 Q292 97 288 112 Q285 124 266 124 L38 124 Q16 124 14 108Z" fill="'+p.s+'"/><path d="M22 112 L282 112" stroke="#000" stroke-opacity=".18" stroke-width="2"/>';
+ var y = ch ? -4 : 0, st = "";
+ if(p.st){ [[232,80],[246,86],[258,92],[220,76],[30,70],[34,82]].forEach(function(c){ st += '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="3.4" fill="#d4af37"/>'; }); }
+ var web = p.web ? '<path d="M44 78 Q120 70 176 92" stroke="'+p.a+'" stroke-width="7" fill="none"/><path d="M44 84 Q120 76 176 98" stroke="#b3122f" stroke-width="3" fill="none"/>' : "";
+ return '<svg viewBox="0 0 300 150" role="img" aria-label="'+p.brand+' '+p.name+'"><ellipse cx="150" cy="142" rx="120" ry="6" fill="#000" opacity=".12"/>'
+ +'<g transform="translate(0 '+y+')">'+sole
+ +'<path d="M26 96 L24 58 Q24 42 40 41 L68 39 Q84 22 106 28 L126 44 Q152 54 178 61 Q230 66 270 84 Q288 92 282 98 L270 96Z" fill="'+p.u+'" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/>'
+ +'<path d="M30 96 Q34 66 62 56 Q116 60 164 94Z" fill="'+p.p+'" stroke="#000" stroke-opacity=".15" stroke-width="1.2"/>'
+ +'<path d="M206 70 Q258 74 282 98 L200 96 Q196 82 206 70Z" fill="'+p.p+'" stroke="#000" stroke-opacity=".15" stroke-width="1.2"/>'
+ +'<path d="M24 62 L40 60 L42 84 L25 86Z" fill="'+p.a+'"/>'+web+st
+ +'<path d="M112 34 L128 48 M130 41 L146 54 M148 48 L164 60" stroke="'+p.l+'" stroke-width="5" stroke-linecap="round"/>'
+ +'<path d="M70 40 Q86 30 104 30" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/></g></svg>';
+}
+function renderFilters(){
+ var brands = ["Все","♥ Избранное"].concat(PRODUCTS.map(function(p){return p.brand;}).filter(function(b,i,a){return a.indexOf(b)===i;}));
+ $("filters").innerHTML = brands.map(function(b){return '<button class="chip" aria-pressed="'+(b===filter)+'" data-b="'+b+'">'+b+'</button>';}).join("");
+}
+function have(p){ return p.sz||SIZES; }
+function sizeBtns(p){
+ var h=have(p); if(!h.length) return '<div class="soldout">Все раскупили</div>';
+ return SIZES.map(function(s){ var ok=h.indexOf(s)>-1; return '<button class="size'+(ok?'':' out')+'" data-p="'+p.id+'" data-s="'+s+'" aria-pressed="'+(picked[p.id]===s)+'"'+(ok?'':' disabled aria-label="Размер '+s+' раскуплен"')+'>'+s+'</button>'; }).join("");
+}
+var q="", sortBy="", sizeF=0;
+function visible(){
+ var r=PRODUCTS.filter(function(p){
+  if(filter==="♥ Избранное"){ if(!isFav(p.id)) return false; } else if(filter!=="Все"&&p.brand!==filter) return false;
+  if(q&&(p.brand+" "+p.name).toLowerCase().indexOf(q)<0) return false;
+  if(sizeF&&have(p).indexOf(sizeF)<0) return false;
+  return true;
+ });
+ if(sortBy==="asc") r=r.slice().sort(function(a,b){return a.price-b.price;});
+ if(sortBy==="desc") r=r.slice().sort(function(a,b){return b.price-a.price;});
+ return r;
+}
+function renderGrid(){
+ $("catalog").innerHTML = (visible().length?"":'<p class="empty" style="grid-column:1/-1">Ничего не найдено. Измените поиск или фильтры.</p>')+visible().map(function(p){
+  return '<article class="card" data-id="'+p.id+'"><div class="pic" style="--t:'+p.t+'">'+picHtml(p,0)+badge(p)+'</div><button class="fav'+(isFav(p.id)?' on':'')+'" data-fav="'+p.id+'" aria-pressed="'+isFav(p.id)+'" aria-label="В избранное">♥</button><div class="info"><div class="brand">'+p.brand+'</div><h3 class="name"><a href="#model-'+p.id+'">'+p.name+'</a></h3><div class="price">'+money(p.price)+'</div>'
+  +'<div class="sizes" role="group" aria-label="Размер">'+sizeBtns(p)+'</div>'
+  +'<div class="msg" id="m'+p.id+'"></div><button class="add" data-add="'+p.id+'"'+(have(p).length?'':' disabled')+'>'+(have(p).length?'Добавить в корзину':'Нет в наличии')+'</button></div></article>';
+ }).join("");
+}
+function count(){ mbarUpdate(); $("cnt").textContent = cart.reduce(function(a,i){return a+i.q;},0); }
+function total(){ return cart.reduce(function(a,i){return a+i.price*i.q;},0); }
+function openDrawer(){ $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("drawer").setAttribute("aria-hidden","false"); renderCart(); }
+function closeDrawer(){ $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); $("drawer").setAttribute("aria-hidden","true"); }
+function renderCart(){
+ $("dtitle").textContent = "Корзина";
+ if(!cart.length){ $("dbody").innerHTML='<p class="empty">В корзине пусто. Выберите размер и нажмите «Добавить в корзину».</p>'+ordersHtml(); $("dfoot").innerHTML=""; return; }
+ $("dbody").innerHTML = cart.map(function(i,n){return '<div class="row"><div>'+i.brand+' '+i.name+'<small>Размер '+i.size+'</small><div class="qty"><button class="qb" data-qd="'+n+'" data-d="-1" aria-label="Меньше">−</button><span>'+i.q+'</span><button class="qb" data-qd="'+n+'" data-d="1" aria-label="Больше">+</button></div><button class="rm" data-rm="'+n+'">Удалить</button></div><div>'+money(i.price*i.q)+'</div></div>';}).join("");
+ $("dfoot").innerHTML = '<div class="total"><span>Итого</span><span>'+money(total())+'</span></div><button class="add" id="tocheckout">Оформить заказ</button>';
+}
+function renderCheckout(){
+ $("dtitle").textContent = "Оформление заказа";
+ $("dbody").innerHTML = '<form id="f" novalidate><label>Имя<input name="name" autocomplete="name" maxlength="40" placeholder="Иван Петров"></label><label>Телефон (ПМР)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="+373 777 12345"></label><label>Адрес доставки (для почты — город и отделение)<textarea name="addr" rows="2" maxlength="150" placeholder="Тирасполь, ул. Ленина, д. 5, кв. 12"></textarea></label><label>Способ доставки<select name="ship" id="ship">'+SHIP.map(function(s,i){return '<option value="'+i+'">'+s.label+'</option>';}).join("")+'</select></label><label>Как с вами связаться<select name="via"><option>Telegram</option><option>Телефон</option></select></label><label>Оплата<select name="pay"><option value="card">Картой онлайн</option><option value="cod">При получении</option></select></label><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="rem" checked style="width:auto"> Запомнить мои данные на этом устройстве</label><div class="msg" id="shipnote">'+SHIP[0].note+'</div><div class="err" id="err"></div></form>';
+ $("dfoot").innerHTML = '<div class="total"><span>К оплате</span><span id="gt">'+money(total()+SHIP[0].fee)+'</span></div><button class="add" id="place">Подтвердить заказ</button><button class="rm" id="back">Назад в корзину</button>'; fillSaved();
+}
+var CITIES=["тирасп","бендер","рыбниц","дубосс","слободзе","григориоп","каменк","днестровск","глин","карманов","колосов","красн","маяк","новотираспол","первомайск","солнечн"];
+function plausible(t){
+ var ws=t.toLowerCase().match(/[а-яёa-z]{3,}/g)||[];
+ return ws.every(function(w){
+  var v=(w.match(/[аеёиоуыэюяaeiouy]/g)||[]).length;
+  return v>0&&v/w.length>=0.25&&!/[^аеёиоуыэюяaeiouy]{5,}/.test(w)&&!/(.)\1{2,}/.test(w)&&!/^[ъыь]/.test(w)&&!/(йцук|фыва|ячсм|пролд|олдж|qwer|asdf|zxcv)/.test(w);
+ });
+}
+var PMR_PREFIXES=["533","552","555","557","215","216","210"];
+function normPhone(v){
+ var s=String(v).replace(/[\s\-().]/g,""), d;
+ if(/[^\d+]/.test(s)||s.indexOf("+")>0||s.split("+").length>2) return null;
+ d=s.replace("+","");
+ if(s.charAt(0)==="+"){ if(d.slice(0,3)!=="373") return null; d=d.slice(3); }
+ else if(d.slice(0,3)==="373"&&d.length===11){ d=d.slice(3); }
+ else if(d.charAt(0)==="0"&&d.length===9){ d=d.slice(1); }
+ if(d.length!==8) return null;
+ if(!(d.slice(0,2)==="77"||PMR_PREFIXES.indexOf(d.slice(0,3))>-1)) return null;
+ return "+373 "+d.slice(0,3)+" "+d.slice(3);
+}
+function validate(f){
+ var n=f.name.value.trim(), a=f.addr.value.trim();
+ if(!/^\S+\s+\S+/.test(n)||!plausible(n)) return "Введите настоящие имя и фамилию, например: Иван Петров.";
+ if(!/^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё' -]{1,39}$/.test(n)) return "Введите имя буквами, например: Иван Петров.";
+ if(!normPhone(f.phone.value)) return "Нужен номер ПМР: +373 77X XXXXX или городской (533, 552, 555, 557, 215, 216, 210). Российские и молдавские номера не принимаются.";
+ if(!plausible(a)||!/\d/.test(a)) return "Укажите настоящий адрес с номером дома: Тирасполь, ул. Ленина, д. 5, кв. 12.";
+ if(SHIP[+f.ship.value].name==="Курьер"&&a.toLowerCase().indexOf("тирасп")<0) return "Курьер доставляет только по Тирасполю. Для другого города выберите такси или экспресс-почту.";
+ if(SHIP[+f.ship.value].name==="Такси"&&!(CITIES.some(function(c){return a.toLowerCase().indexOf(c)>-1;})||/(^|[\s,])(с\.|село|пос\.|посёлок|поселок)\s*[а-яё]{3,}/i.test(a))) return "Для такси укажите город, посёлок или село ПМР, например: «Тирасполь, ул. Мира 5» или «с. Парканы, ул. Центральная 3».";
+ if(a.length<8||!/[A-Za-zА-Яа-яЁё]/.test(a)) return "Укажите адрес полностью: город, улицу и дом (для почты — город и отделение).";
+ return "";
+}
+var SALT="pc-9f31", RCBLOB=null;
+function sign(no,total,phone){
+ var s=[no,total,String(phone).replace(/\D/g,""),SALT].join("|"), h=2166136261;
+ for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+ return h.toString(36).toUpperCase().padStart(7,"0").slice(-7);
+}
+function showReceipt(text){
+ var L=[]; text.split("\n").forEach(function(s){ while(s.length>44){ L.push(s.slice(0,44)); s=s.slice(44); } L.push(s); });
+ var W=720, lh=34, H=96+40+L.length*lh+60, c=document.createElement("canvas"); c.width=W; c.height=H;
+ var x=c.getContext("2d");
+ x.fillStyle="#fff"; x.fillRect(0,0,W,H);
+ x.fillStyle="#101114"; x.fillRect(0,0,W,96);
+ x.fillStyle="#fff"; x.font="900 40px Arial,sans-serif"; x.fillText("Pair & Co",40,62);
+ x.fillStyle="#101114"; x.font="22px ui-monospace,Menlo,Consolas,monospace";
+ L.forEach(function(s,i){ x.fillText(s,40,96+40+22+i*lh); });
+ x.strokeStyle="#b3122f"; x.lineWidth=4; x.strokeRect(10,10,W-20,H-20);
+ $("rcimg").src=c.toDataURL("image/png");
+ c.toBlob(function(b){ RCBLOB=b; },"image/png");
+}
+function dlReceipt(b){
+ var cl=window.claude, hint="Нажмите на чек и удерживайте, затем «Сохранить»";
+ if(!cl||!cl.use||!RCBLOB){ b.textContent=hint; return; }
+ cl.use("downloads").then(function(d){ if(!d){ b.textContent=hint; return; } d.save({filename:"pair-and-co-check.png",data:RCBLOB}).catch(function(){}); },function(){ b.textContent=hint; });
+}
+var gal={};
+function picHtml(p,i){
+ if(p.img&&p.img.length) return '<img src="'+p.img[i||0]+'" alt="'+p.brand+' '+p.name+'" loading="lazy">';
+ return '<div class="ph" data-m="'+p.brand.charAt(0)+'"><span>'+p.brand+'</span><em>Фото скоро</em></div>';
+}
+var tmr;
+function toast(m){ var el=$("toast"); el.textContent=m; el.classList.add("on"); clearTimeout(tmr); tmr=setTimeout(function(){ el.classList.remove("on"); },2600); }
+function toggleTheme(){ var r=document.documentElement, cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"), nx=cur==="dark"?"light":"dark"; r.setAttribute("data-theme",nx); try{ localStorage.setItem("theme",nx); }catch(e){} }
+var fav=[]; try{ fav=JSON.parse(localStorage.getItem("fav")||"[]"); }catch(e){ fav=[]; }
+var SITE="https://claude.ai/artifact/5vpAKCFUVn4VrpAN8qnrEJ";
+function isFav(id){ return fav.indexOf(id)>-1; }
+function toggleFav(id){
+ var i=fav.indexOf(id); if(i>-1) fav.splice(i,1); else fav.push(id);
+ try{ localStorage.setItem("fav",JSON.stringify(fav)); }catch(e){}
+ document.querySelectorAll('.fav[data-fav="'+id+'"]').forEach(function(b){ b.classList.toggle("on",isFav(id)); b.setAttribute("aria-pressed",isFav(id)); });
+ if(filter==="♥ Избранное") renderGrid();
+ if(!$("pm").hidden) openProduct(id);
+}
+function badge(p){
+ var n=have(p).length; if(n>=4) return "";
+ var t=n===0?"Раскуплено":(n===1?"Последний размер":"Осталось "+n+" размера");
+ return '<span class="bd'+(n===0?' off':'')+'">'+t+'</span>';
+}
+function shareModel(id){
+ var p=PRODUCTS.filter(function(x){return x.id===id;})[0], url=SITE+"#model-"+id;
+ if(navigator.share){ navigator.share({title:p.brand+" "+p.name+" — Pair & Co",url:url}).catch(function(){}); }
+ else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast("Ссылка скопирована"); },function(){ toast(url); }); }
+ else toast(url);
+}
+function fmtPhone(v){
+ var s=v.replace(/[\s()\-]/g,"");
+ if(!/^(\+373|373|0)/.test(s)) return v;
+ var d=s.replace(/\D/g,""); if(d.indexOf("373")===0) d=d.slice(3); else if(d.charAt(0)==="0") d=d.slice(1);
+ d=d.slice(0,8);
+ return "+373"+(d?" "+d.slice(0,3):"")+(d.length>3?" "+d.slice(3):"");
+}
+function fillSaved(){ try{ var s=JSON.parse(localStorage.getItem("cust")||"null"); if(!s) return; var f=$("f"); f.name.value=s.name||""; f.phone.value=s.phone||""; f.addr.value=s.addr||""; if(s.via) f.via.value=s.via; }catch(e){} }
+function mbarUpdate(){ var n=cart.reduce(function(a,i){return a+i.q;},0), b=$("mbar"); b.hidden=n===0; $("mcnt").textContent="Корзина · "+n; $("mtot").textContent=money(total()); }
+function similar(p){
+ var o=PRODUCTS.filter(function(x){return x.id!==p.id;}).sort(function(a,b){return (b.brand===p.brand)-(a.brand===p.brand);}).slice(0,3);
+ return '<h3 class="pmh" style="margin-top:20px">Похожие модели</h3><div class="sim">'+o.map(function(x){return '<a href="#model-'+x.id+'"><b>'+x.brand+'</b><span>'+x.name+'</span><i>'+money(x.price)+'</i></a>';}).join("")+'</div>';
+}
+var orders=[]; try{ orders=JSON.parse(localStorage.getItem("orders")||"[]"); }catch(e){ orders=[]; }
+function saveOrder(no,text,sum){ orders.unshift({no:no,text:text,sum:sum}); orders=orders.slice(0,5); try{ localStorage.setItem("orders",JSON.stringify(orders)); }catch(e){} }
+function ordersHtml(){ if(!orders.length) return ""; return '<h3 class="pmh" style="margin-top:24px">Прошлые заказы</h3>'+orders.map(function(o,i){return '<div class="row"><div>'+o.no+'<small>'+money(o.sum)+'</small></div><button class="rm" data-ord="'+i+'">Открыть чек</button></div>';}).join(""); }
+function viewOrder(i){ var o=orders[i]; if(!o) return; $("dtitle").textContent="Чек "+o.no; $("dbody").innerHTML='<div class="done"><img class="rcimg" id="rcimg" alt="Чек"><p><button class="rm" id="dl">Скачать чек как фото</button></p><p><button class="rm" id="back0">← Назад</button></p></div>'; $("dfoot").innerHTML=""; showReceipt(o.text); }
+function say(id,t){ ["m","mm"].forEach(function(k){ var el=$(k+id); if(el) el.textContent=t; }); }
+function closeProduct(){ $("pm").hidden=true; document.body.style.overflow=""; }
+function openProduct(id){
+ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; if(!p){ closeProduct(); return; }
+ var h=have(p), ok=h.length>0;
+ var n=(p.img||[]).length, gi=Math.min(gal[p.id]||0,Math.max(n-1,0));
+ var pic=picHtml(p,gi)+(n>1?'<button class="gnav gprev" data-g="-1" data-gp="'+p.id+'" aria-label="Предыдущее фото">‹</button><button class="gnav gnext" data-g="1" data-gp="'+p.id+'" aria-label="Следующее фото">›</button><div class="gcount">'+(gi+1)+' / '+n+'</div>':'');
+ var th=n>1?'<div class="thumbs">'+p.img.map(function(s,k){return '<button class="th'+(k===gi?' on':'')+'" data-g="'+k+'" data-gt="'+p.id+'" aria-label="Фото '+(k+1)+'"><img src="'+s+'" alt=""></button>';}).join("")+'</div>':'';
+ $("pmbody").innerHTML='<div><div class="pmpic" style="--t:'+p.t+'">'+pic+'</div>'+th+'</div><div class="pmi"><div class="brand">'+p.brand+'</div><h2 class="name" style="font-size:32px">'+p.name+'</h2><div class="price" style="font-size:26px">'+money(p.price)+'</div>'
+  +'<div class="acts"><button class="act" data-fav="'+p.id+'">'+(isFav(p.id)?"♥ В избранном":"♡ В избранное")+'</button><button class="act" data-share="'+p.id+'">Поделиться</button></div><h3 class="pmh">Размер</h3><div class="sizes" role="group" aria-label="Размер">'+sizeBtns(p)+'</div><div class="msg" id="mm'+p.id+'"></div>'
+  +'<button class="add" data-add="'+p.id+'"'+(ok?'':' disabled')+'>'+(ok?'Добавить в корзину':'Нет в наличии')+'</button>'
+  +'<dl class="spec"><dt>Бренд</dt><dd>'+p.brand+'</dd><dt>В наличии</dt><dd>'+(ok?h.join(", "):"всё раскупили")+'</dd><dt>Доставка</dt><dd>Курьер, такси или экспресс-почта в другие города</dd><dt>Оплата</dt><dd>Картой онлайн или при получении</dd></dl>'+similar(p)+'</div>';
+ $("pm").hidden=false; document.body.style.overflow="hidden";
+}
+function routeP(){ var m=/^#model-(\d+)$/.exec(location.hash); if(m){ openProduct(+m[1]); $("pm").scrollTop=0; } else closeProduct(); }
+function copyRc(b){ var t=$("rc").textContent; try{ navigator.clipboard.writeText(t).then(function(){b.textContent="Чек скопирован";},function(){b.textContent="Скопируйте чек вручную";}); }catch(e){ b.textContent="Скопируйте чек вручную"; } }
+function place(){
+ var f=$("f"), sh=SHIP[+f.ship.value], bad=validate(f); if(bad){ $("err").textContent=bad; return; }
+ try{ if($("rem").checked) localStorage.setItem("cust",JSON.stringify({name:f.name.value.trim(),phone:f.phone.value.trim(),addr:f.addr.value.trim(),via:f.via.value})); else localStorage.removeItem("cust"); }catch(e){}
+ var d={name:f.name.value.trim(),phone:f.phone.value.trim(),addr:f.addr.value.trim(),via:f.via.value,pay:f.pay.value};
+ if(!d.name||d.phone.replace(/\D/g,"").length<7||!d.addr){ $("err").textContent="Заполните имя, телефон и адрес доставки."; return; }
+ var sum=total(), now=new Date(), p2=function(n){return ("0"+n).slice(-2);};
+ var no="PC-"+p2(now.getFullYear())+p2(now.getMonth()+1)+p2(now.getDate())+"-"+Math.floor(1000+Math.random()*9000);
+ var lines=cart.map(function(i,n){return (n+1)+". "+i.brand+" "+i.name+", размер "+i.size+" × "+i.q+" = "+money(i.price*i.q);});
+ var text=["Pair & Co — ЧЕК № "+no,"Дата: "+now.toLocaleString("ru-RU")].concat(lines,["Товары: "+money(sum),"Доставка ("+sh.name+"): "+(sh.fee?money(sh.fee):sh.short),"ИТОГО: "+money(sum+sh.fee)+(sh.short&&!sh.fee?" + "+sh.short:""),"Оплата: "+(d.pay==="card"?"картой онлайн":"при получении"),"Код проверки: "+sign(no,sum+sh.fee,normPhone(d.phone)),"Имя: "+d.name,"Тел.: "+normPhone(d.phone),"Адрес: "+d.addr,"Связь: "+d.via]).join("\n");
+ var link="https://t.me/"+TG+"?text="+encodeURIComponent(text);
+ saveOrder(no,text,sum+sh.fee); cart=[]; save(); count();
+ $("dtitle").textContent="Заказ принят";
+ $("dbody").innerHTML='<div class="done"><h3>Чек готов</h3><p>Сохраните чек как фото и отправьте его в Telegram @'+TG+', чтобы мы подтвердили заказ'+(d.pay==="card"?' и прислали данные для оплаты картой.':'.')+'</p><img class="rcimg" id="rcimg" alt="Чек Pair &amp; Co"><a class="add" style="display:block;text-align:center;text-decoration:none;color:var(--accent-ink)" href="'+link+'" target="_blank" rel="noopener">Открыть Telegram с готовым текстом</a><p><button class="rm" id="dl">Скачать чек как фото</button></p><p class="msg">Фото чека нужно приложить к сообщению в Telegram. На телефоне можно нажать на чек и удерживать, затем «Сохранить».</p></div>';
+ showReceipt(text); $("dfoot").innerHTML="";
+}
+function placeOld(){
+ var f = $("f"), d = {name:f.name.value.trim(),phone:f.phone.value.trim(),addr:f.addr.value.trim(),via:f.via.value,pay:f.pay.value};
+ if(!d.name||d.phone.replace(/\D/g,"").length<7||!d.addr){ $("err").textContent="Заполните имя, телефон и адрес доставки."; return; }
+ var lines = cart.map(function(i){return i.brand+" "+i.name+", размер "+i.size+" × "+i.q;}).join("\n");
+ var text = "Новый заказ\n"+lines+"\nИтого: "+money(total())+"\nОплата: "+(d.pay==="card"?"картой онлайн":"при получении")+"\nИмя: "+d.name+"\nТел.: "+d.phone+"\nАдрес: "+d.addr+"\nСвязь: "+d.via;
+ var link = "https://t.me/"+TG+"?text="+encodeURIComponent(text);
+ cart = []; save(); count();
+ $("dtitle").textContent = "Заказ принят";
+ $("dbody").innerHTML = '<div class="done"><h3>Спасибо, '+d.name.replace(/</g,"&lt;")+'!</h3><p>Отправьте заказ нам в Telegram, чтобы мы подтвердили наличие и '+(d.pay==="card"?'прислали ссылку на оплату картой.':'договорились о доставке.')+'</p><p><a href="'+link+'" target="_blank" rel="noopener">Отправить заказ в Telegram</a></p></div>';
+ $("dfoot").innerHTML = "";
+}
+document.addEventListener("click", function(e){
+ var t = e.target.closest("button"); if(!t) return;
+ if(t.dataset.gp){ var gp=+t.dataset.gp, q=PRODUCTS.filter(function(x){return x.id===gp;})[0], c=q.img.length; gal[gp]=((gal[gp]||0)+(+t.dataset.g)+c)%c; openProduct(gp); }
+ else if(t.dataset.gt){ gal[+t.dataset.gt]=+t.dataset.g; openProduct(+t.dataset.gt); }
+ else if(t.dataset.b){ filter = t.dataset.b; renderFilters(); renderGrid(); }
+ else if(t.dataset.s){ picked[t.dataset.p] = +t.dataset.s; renderGrid(); if(!$("pm").hidden) openProduct(+t.dataset.p); }
+ else if(t.dataset.add){
+  var p = PRODUCTS.filter(function(x){return x.id==t.dataset.add;})[0], s = picked[p.id];
+  if(!s){ say(p.id,"Выберите размер."); return; }
+  var ex = cart.filter(function(i){return i.id===p.id&&i.size===s;})[0];
+  if(ex) ex.q++; else cart.push({id:p.id,brand:p.brand,name:p.name,price:p.price,size:s,q:1});
+  save(); count(); var cb=document.querySelector(".cartbtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump"); say(p.id,"Добавлено в корзину."); toast("В корзине: "+p.brand+" "+p.name+", размер "+s);
+ }
+ else if(t.dataset.fav){ toggleFav(+t.dataset.fav); }
+ else if(t.dataset.ord){ viewOrder(+t.dataset.ord); }
+ else if(t.dataset.share){ shareModel(+t.dataset.share); }
+ else if(t.dataset.qd){ var it=cart[+t.dataset.qd]; it.q=Math.min(9,it.q+(+t.dataset.d)); if(it.q<1) cart.splice(+t.dataset.qd,1); save(); count(); renderCart(); }
+ else if(t.dataset.rm){ cart.splice(+t.dataset.rm,1); save(); count(); renderCart(); }
+ else if(t.id==="tt") toggleTheme();
+ else if(t.id==="open"||t.id==="open2"||t.id==="mopen") openDrawer();
+ else if(t.id==="close") closeDrawer();
+ else if(t.id==="tocheckout") renderCheckout();
+ else if(t.id==="back"||t.id==="back0") renderCart();
+ else if(t.id==="dl") dlReceipt(t);
+ else if(t.id==="place") place();
+});
+$("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("input", function(e){ if(e.target.name==="phone"){ e.target.value=fmtPhone(e.target.value.replace(/[^\d+\s()\-]/g,"")); } });
+document.addEventListener("change", function(e){ if(e.target.id==="ship"){ var s=SHIP[+e.target.value]; $("gt").textContent=money(total()+s.fee); $("shipnote").textContent=s.note; } });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
+$("handle").textContent = TG; $("handle2").textContent = TG;
+$("stage").remove();
+function chkToggle(){ $("chk").hidden=location.hash!=="#check"; }
+window.addEventListener("hashchange",chkToggle); chkToggle();
+document.addEventListener("click",function(e){ if(e.target.id==="chkgo"){ var f=$("chkf"); $("chkout").textContent="Код проверки: "+sign(f.cno.value.trim(),+(f.ctot.value.replace(/\D/g,"")),normPhone(f.cph.value)||""); } });
+document.documentElement.classList.add("js");
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12}):null;
+function reveal(){ document.querySelectorAll(".card:not(.in)").forEach(function(c,i){ if(!io){ c.classList.add("in"); return; } c.style.transitionDelay=((i%4)*60)+"ms"; io.observe(c); }); }
+new MutationObserver(reveal).observe($("catalog"),{childList:true});
+renderFilters(); renderGrid(); count(); reveal();
+$("q").addEventListener("input",function(){ q=this.value.trim().toLowerCase(); renderGrid(); });
+$("sortBy").addEventListener("change",function(){ sortBy=this.value; renderGrid(); });
+$("sizeF").addEventListener("change",function(){ sizeF=+this.value; renderGrid(); });
+try{ var th0=localStorage.getItem("theme"); if(th0) document.documentElement.setAttribute("data-theme",th0); }catch(e){}
+window.addEventListener("hashchange",routeP); routeP();
+document.addEventListener("click",function(e){ var c=e.target.closest(".card .pic"); if(c){ location.hash="model-"+c.closest(".card").dataset.id; } });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("pm").hidden){ location.hash=""; } });
+var tx=0; $("pmbody").addEventListener("touchstart",function(e){ tx=e.changedTouches[0].clientX; },{passive:true});
+$("pmbody").addEventListener("touchend",function(e){ var d=e.changedTouches[0].clientX-tx, m=/^#model-(\d+)$/.exec(location.hash); if(!m||Math.abs(d)<50||!e.target.closest(".pmpic")) return; var id=+m[1], q=PRODUCTS.filter(function(x){return x.id===id;})[0]; if(q&&q.img&&q.img.length>1){ var c=q.img.length; gal[id]=((gal[id]||0)+(d<0?1:-1)+c)%c; openProduct(id); } });
+</script>
+</body>
+</html>
