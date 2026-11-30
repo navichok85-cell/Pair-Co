@@ -241,22 +241,104 @@ body,button,input,select,textarea{font-family:Manrope,Inter,system-ui,sans-serif
 .sim a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
 .sim b{font-size:12px;color:var(--muted);grid-column:1/-1;font-weight:600}
 .sim i{font-style:normal;font-weight:700}
+.nav{display:flex;gap:24px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--accent)}
+.ghost{background:transparent;color:#f3f2ee;border:1px solid rgba(255,255,255,.35);margin-left:10px}
+.card .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.card .add{margin-top:auto}
+@media (max-width:760px){.nav{display:none}}
+@media (max-width:640px){.badge{top:auto;bottom:5%;right:5%;width:84px}.ghost{margin:10px 0 0}}
+.badge{cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--lime);color:#0b0b14}
+html{scrollbar-color:var(--accent) var(--bg)}
+.hero{--px:0;--py:0;--sy:0}
+.b1{translate:calc(var(--px)*-1px) calc(var(--py)*-1px - var(--sy)*.12px)}
+.b2{translate:calc(var(--px)*1.4px) calc(var(--py)*1.4px - var(--sy)*.2px)}
+.hero .wrap{translate:0 calc(var(--sy)*.05px)}
+.hero h1{animation:none}
+.w{display:inline-block;animation:up .7s both}
+.mq .mqt{display:flex;width:max-content}
+.mq .mqt+.mqt{margin-top:6px}
+.mqt.rev{animation-direction:reverse;animation-duration:42s}
+.mqt.rev span{color:transparent;-webkit-text-stroke:1px #0b0b14}
+.stick{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);padding-bottom:8px}
+.stick .filters{padding-top:12px}
+.sec{scroll-margin-top:90px}
+.bw{display:flex;flex-wrap:wrap;gap:6px 28px;padding:40px 0 0}
+.bw button{background:none;border:0;padding:0;font:800 clamp(22px,4vw,44px)/1.1 Unbounded,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .2s}
+.bw button:hover,.bw button[aria-pressed="true"]{color:var(--ink)}
+.st{list-style:none;padding:0;margin:24px 0 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.st li{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+.st b{display:block;font:800 44px/1 Unbounded,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.st h3{margin:16px 0 6px;font:800 18px Unbounded,sans-serif}
+.st p{margin:0;color:var(--muted);font-size:15px}
+@keyframes pop{40%{transform:scale(1.35)}}
+.fav.pop{animation:pop .35s}
+.size{transition:transform .15s,background .2s}
+.size[aria-pressed="true"]{transform:scale(1.08)}
+.glow{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}
+@media (hover:none){.glow{display:none}}
+.js .pic img,.js .pmpic img,.js .th img,.js .ct{opacity:0;transition:opacity .5s,transform .4s}
+.js .pic img.loaded,.js .pmpic img.loaded,.js .th img.loaded,.js .ct.loaded{opacity:1}
+.pic img.alt{position:absolute;inset:0}
+.js .pic img.alt.loaded{opacity:0}
+.js .card:hover .pic img.alt.loaded{opacity:1}
+.pmpic img{cursor:zoom-in}
+.ct{float:left;width:56px;height:56px;border-radius:10px;object-fit:cover;margin-right:12px}
+.lb{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.9);display:grid;place-items:center;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:96vw;max-height:92vh;object-fit:contain}
+.lbx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;line-height:1}
+@media (max-width:640px){.stick{top:calc(58px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){.w,.fav.pop{animation:none}.glow{display:none}}
+.ann{background:#0b0b14;color:#f3f2ee;text-align:center;font-size:13px;font-weight:600;padding:9px 12px}
+.ann span{display:inline-block;transition:opacity .3s}
+.band{background:var(--lime);color:#0b0b14;padding:56px 0}
+.band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.band h2{margin:0;font:800 clamp(24px,4vw,44px)/1.05 Unbounded,sans-serif;letter-spacing:-.04em;max-width:18ch}
+.band .cta{background:#0b0b14;color:#fff;animation:none}
+.wm{margin-top:28px;font:800 clamp(60px,15vw,200px)/.9 Unbounded,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);white-space:nowrap;overflow:hidden;text-align:center}
+.top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px}
+.top[hidden]{display:none}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 8px;scrollbar-width:thin}
+.mc{flex:none;width:min(220px,62vw);scroll-snap-align:start;color:var(--ink);text-decoration:none;display:grid;gap:3px}
+.mcp{position:relative;aspect-ratio:1/.85;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--t) 40%,var(--surface))}
+.mcp .ph::before{font-size:120px}
+.mc b{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+.mc span{font:700 14px Unbounded,sans-serif;letter-spacing:-.02em}
+.mc i{font-style:normal;font-weight:700}
+.acc{margin-top:20px}
+.acc details{border-top:1px solid var(--line)}
+.acc summary{cursor:pointer;padding:14px 0;font:700 15px Manrope,sans-serif;list-style:none;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+.acc details[open] summary::after{content:"–"}
+.acc p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.crumb{display:none;color:var(--muted);font-size:13px}
+@media (min-width:760px){.crumb{display:inline}}
+@media (max-width:760px){.top{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.pm .add{position:sticky;bottom:12px;z-index:3;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Pair <i>&amp;</i> Co</div><div class="hr"><button class="tt" id="tt" aria-label="Сменить тему">◐</button><button class="cartbtn" id="open" aria-label="Открыть корзину">Корзина · <span id="cnt">0</span></button></div></div></header>
-<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-size="17" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cp">PAIR &amp; CO • КРОССОВКИ • ПРИДНЕСТРОВЬЕ • </textPath></text><circle cx="100" cy="100" r="26" fill="#cdf545"/><path d="M92 100h16m-6-6 6 6-6 6" stroke="#0b0b14" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="wrap">
-<div><h1>Найди свою пару</h1><p>Valentino, Gucci, Balenciaga, Nike и другие. Выбери размер, оформи заказ за минуту, а мы привезём по ПМР.</p><a class="cta" href="#catalog">Выбрать пару</a></div>
+<div class="ann"><span id="annt">Курьер по Тирасполю — 50 Р.П.</span></div>
+<header><div class="wrap"><div class="logo">Pair <i>&amp;</i> Co</div><nav class="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#faq">Доставка и оплата</a></nav><div class="hr"><button class="tt" id="tt" aria-label="Сменить тему">◐</button><button class="cartbtn" id="open" aria-label="Открыть корзину">Корзина · <span id="cnt">0</span></button></div></div></header>
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><svg class="badge" viewBox="0 0 200 200" role="button" tabindex="0" aria-label="Раскрутить значок"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-size="17" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cp">PAIR &amp; CO • КРОССОВКИ • ПРИДНЕСТРОВЬЕ • </textPath></text><circle cx="100" cy="100" r="26" fill="#cdf545"/><path d="M92 100h16m-6-6 6 6-6 6" stroke="#0b0b14" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="wrap">
+<div><h1>Найдите свою пару</h1><p>Valentino, Gucci, Balenciaga, Nike и другие. Выберите размер, оформите заказ за минуту, а мы привезём по ПМР.</p><a class="cta" href="#catalog">Выбрать пару</a><a class="cta ghost" href="#faq">Как заказать</a></div>
 <div class="stage" id="stage"></div>
 </div></section>
-<div class="mq" aria-hidden="true"><div class="mqt"><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span></div></div>
+<div class="mq" aria-hidden="true"><div class="mqt"><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span><span>Valentino</span><span>Gucci</span><span>Balenciaga</span><span>Golden Goose</span><span>Nike</span><span>Adidas</span><span>New Balance</span></div><div class="mqt rev"><span>Чек в Telegram</span><span>Доставка по ПМР</span><span>Размеры 38–45</span><span>Оплата картой</span><span>Чек в Telegram</span><span>Доставка по ПМР</span><span>Размеры 38–45</span><span>Оплата картой</span></div></div>
 <div class="wrap">
 <div class="bar"><div><b>Доставка по ПМР</b>Курьер по Тирасполю — 50 Р.П., такси и экспресс-почта в другие города — по тарифу.</div><div><b>Оплата</b>Картой онлайн или при получении.</div><div><b>Чек в Telegram</b>После заказа сразу формируется чек-фото, его нужно отправить нам.</div></div>
-<h2 class="sec">Каталог</h2>
-<div class="filters" id="filters" role="group" aria-label="Фильтр по бренду"></div>
-<div class="tools"><input id="q" type="search" placeholder="Поиск по бренду или модели" aria-label="Поиск"><select id="sortBy" aria-label="Сортировка"><option value="">Сортировка</option><option value="asc">Сначала дешёвые</option><option value="desc">Сначала дорогие</option></select><select id="sizeF" aria-label="Размер"><option value="0">Любой размер</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select></div>
+<div id="rail"></div>
+<div class="bw" id="bw" aria-label="Бренды"></div>
+<h2 class="sec" id="cat">Каталог</h2>
+<div class="stick"><div class="filters" id="filters" role="group" aria-label="Фильтр по бренду"></div>
+<div class="tools"><input id="q" type="search" placeholder="Поиск по бренду или модели" aria-label="Поиск"><select id="sortBy" aria-label="Сортировка"><option value="">Сортировка</option><option value="asc">Сначала дешёвые</option><option value="desc">Сначала дорогие</option></select><select id="sizeF" aria-label="Размер"><option value="0">Любой размер</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select></div></div>
 <main class="grid" id="catalog"></main>
+<div id="recent"></div>
 </div>
+<section class="wrap steps" id="how"><h2 class="sec">Как это работает</h2><ol class="st"><li><b>01</b><h3>Выберите размер</h3><p>Найдите пару в каталоге и отметьте нужный размер.</p></li><li><b>02</b><h3>Оформите заказ</h3><p>Укажите данные и способ доставки, получите чек-фото.</p></li><li><b>03</b><h3>Отправьте чек</h3><p>Пришлите чек нам в Telegram, мы подтвердим заказ.</p></li></ol></section>
 <section class="wrap faq" id="faq"><h2 class="sec">Как заказать и доставка</h2><div class="faqs">
 <details><summary>Как сделать заказ?</summary><p>Выберите размер и добавьте пару в корзину, оформите заказ и сохраните чек-фото. Отправьте его нам в Telegram @<span id="handle2"></span>, и мы подтвердим заказ.</p></details>
 <details><summary>Какая бывает доставка?</summary><p>Курьером по Тирасполю — 50 Р.П. В другие города курьер не ездит: там доставка такси или экспресс-почтой, это дороже и считается по тарифу (такси оплачивает покупатель). Способ нужно выбрать при оформлении заказа.</p></details>
@@ -265,10 +347,14 @@ body,button,input,select,textarea{font-family:Manrope,Inter,system-ui,sans-serif
 <details><summary>Как подобрать размер?</summary><p>Размеры указаны по европейской сетке. Измерьте стопу в сантиметрах и сверьтесь с таблицей. Таблица ориентировочная: у разных брендов модели сидят чуть по-разному.</p><table class="szt"><tr><th>Размер (EU)</th><th>Длина стопы, см</th></tr><tr><td>38</td><td>24,0</td></tr><tr><td>39</td><td>24,7</td></tr><tr><td>40</td><td>25,3</td></tr><tr><td>41</td><td>26,0</td></tr><tr><td>42</td><td>26,7</td></tr><tr><td>43</td><td>27,3</td></tr><tr><td>44</td><td>28,0</td></tr><tr><td>45</td><td>28,7</td></tr></table></details>
 <details><summary>Что значит зачёркнутый размер?</summary><p>Этот размер раскуплен и сейчас недоступен для заказа. Если раскуплены все размеры модели, в карточке будет написано «Все раскупили».</p></details>
 </div><p style="margin:16px 0 0;color:var(--muted)">Остались вопросы? Напишите нам в Telegram.</p></section>
-<footer><div class="wrap"><div class="fg"><div><div class="logo">Pair <i>&amp;</i> Co</div><p style="margin-top:10px">Кроссовки известных брендов с доставкой по Приднестровью.</p></div><div><b>Заказ</b><p>Telegram @<span id="handle"></span></p></div><div><b>Доставка</b><p>Курьер, такси, экспресс-почта в другие города</p></div><div><b>Оплата</b><p>Картой онлайн или при получении</p></div></div><div class="fine"><span lang="ar" dir="rtl">الأسعار مذكورة بوحدات افتراضية (Р.П.)</span></div></div></footer>
+<section class="band"><div class="wrap"><h2>Нужен другой размер или есть вопрос?</h2><a class="cta" id="tgl" href="#" target="_blank" rel="noopener">Написать в Telegram</a></div></section>
+<footer><div class="wrap"><div class="fg"><div><div class="logo">Pair <i>&amp;</i> Co</div><p style="margin-top:10px">Кроссовки известных брендов с доставкой по Приднестровью.</p></div><div><b>Заказ</b><p>Telegram @<span id="handle"></span></p></div><div><b>Доставка</b><p>Курьер, такси, экспресс-почта в другие города</p></div><div><b>Оплата</b><p>Картой онлайн или при получении</p></div></div><div class="fine"><span lang="ar" dir="rtl">الأسعار مذكورة بوحدات افتراضية (Р.П.)</span></div><div class="wm" aria-hidden="true">PAIR &amp; CO</div></div></footer>
 <section class="wrap" id="chk" hidden style="padding:32px 0"><h2 class="sec" style="margin-top:0">Проверка чека</h2><form id="chkf" style="max-width:420px"><label>Номер чека<input name="cno" placeholder="PC-261128-4821"></label><label>Итого, числом<input name="ctot" inputmode="numeric" placeholder="16950"></label><label>Телефон покупателя<input name="cph" placeholder="+373 777 12345"></label><button type="button" class="add" id="chkgo">Показать код</button><div id="chkout" class="msg"></div></form></section>
-<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-label="Карточка товара"><div class="pmp"><div class="pmt"><a href="#" class="pmb">← Каталог</a><button class="cartbtn" id="open2">Корзина</button></div><div id="pmbody"></div></div></div>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-label="Карточка товара"><div class="pmp"><div class="pmt"><a href="#" class="pmb">← Каталог</a><span class="crumb" id="crumb"></span><button class="cartbtn" id="open2">Корзина</button></div><div id="pmbody"></div></div></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button class="lbx" id="lbx" aria-label="Закрыть">×</button></div>
 <div class="mbar" id="mbar" hidden><button id="mopen"><span id="mcnt"></span><b id="mtot"></b></button></div>
+<button class="top" id="top" aria-label="Наверх" hidden>↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="scrim" id="scrim"></div>
 <aside id="drawer" aria-label="Корзина" aria-hidden="true">
@@ -316,11 +402,14 @@ function shoe(p){
  +'<path d="M112 34 L128 48 M130 41 L146 54 M148 48 L164 60" stroke="'+p.l+'" stroke-width="5" stroke-linecap="round"/>'
  +'<path d="M70 40 Q86 30 104 30" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/></g></svg>';
 }
-function renderFilters(){
+function renderFilters(){ if($("bw")) renderBw();
  var brands = ["Все","♥ Избранное"].concat(PRODUCTS.map(function(p){return p.brand;}).filter(function(b,i,a){return a.indexOf(b)===i;}));
  $("filters").innerHTML = brands.map(function(b){return '<button class="chip" aria-pressed="'+(b===filter)+'" data-b="'+b+'">'+b+'</button>';}).join("");
 }
-function have(p){ return p.sz||SIZES; }
+var sold={}; try{ sold=JSON.parse(localStorage.getItem("sold")||"{}"); }catch(e){ sold={}; }
+PRODUCTS.forEach(function(p){ if(!p.q){ p.q={}; (p.sz||SIZES).forEach(function(s){ p.q[s]=p.sz?1:2; }); } });
+function left(p,s){ return Math.max(0,(p.q[s]||0)-(sold[p.id+"-"+s]||0)); }
+function have(p){ return SIZES.filter(function(s){ return left(p,s)>0; }); }
 function sizeBtns(p){
  var h=have(p); if(!h.length) return '<div class="soldout">Все раскупили</div>';
  return SIZES.map(function(s){ var ok=h.indexOf(s)>-1; return '<button class="size'+(ok?'':' out')+'" data-p="'+p.id+'" data-s="'+s+'" aria-pressed="'+(picked[p.id]===s)+'"'+(ok?'':' disabled aria-label="Размер '+s+' раскуплен"')+'>'+s+'</button>'; }).join("");
@@ -339,7 +428,7 @@ function visible(){
 }
 function renderGrid(){
  $("catalog").innerHTML = (visible().length?"":'<p class="empty" style="grid-column:1/-1">Ничего не найдено. Измените поиск или фильтры.</p>')+visible().map(function(p){
-  return '<article class="card" data-id="'+p.id+'"><div class="pic" style="--t:'+p.t+'">'+picHtml(p,0)+badge(p)+'</div><button class="fav'+(isFav(p.id)?' on':'')+'" data-fav="'+p.id+'" aria-pressed="'+isFav(p.id)+'" aria-label="В избранное">♥</button><div class="info"><div class="brand">'+p.brand+'</div><h3 class="name"><a href="#model-'+p.id+'">'+p.name+'</a></h3><div class="price">'+money(p.price)+'</div>'
+  return '<article class="card" data-id="'+p.id+'"><div class="pic" style="--t:'+p.t+'">'+picHtml(p,0,1)+badge(p)+'</div><button class="fav'+(isFav(p.id)?' on':'')+'" data-fav="'+p.id+'" aria-pressed="'+isFav(p.id)+'" aria-label="В избранное">♥</button><div class="info"><div class="brand">'+p.brand+'</div><h3 class="name"><a href="#model-'+p.id+'">'+p.name+'</a></h3><div class="price">'+money(p.price)+'</div>'
   +'<div class="sizes" role="group" aria-label="Размер">'+sizeBtns(p)+'</div>'
   +'<div class="msg" id="m'+p.id+'"></div><button class="add" data-add="'+p.id+'"'+(have(p).length?'':' disabled')+'>'+(have(p).length?'Добавить в корзину':'Нет в наличии')+'</button></div></article>';
  }).join("");
@@ -351,7 +440,7 @@ function closeDrawer(){ $("drawer").classList.remove("on"); $("scrim").classList
 function renderCart(){
  $("dtitle").textContent = "Корзина";
  if(!cart.length){ $("dbody").innerHTML='<p class="empty">В корзине пусто. Выберите размер и нажмите «Добавить в корзину».</p>'+ordersHtml(); $("dfoot").innerHTML=""; return; }
- $("dbody").innerHTML = cart.map(function(i,n){return '<div class="row"><div>'+i.brand+' '+i.name+'<small>Размер '+i.size+'</small><div class="qty"><button class="qb" data-qd="'+n+'" data-d="-1" aria-label="Меньше">−</button><span>'+i.q+'</span><button class="qb" data-qd="'+n+'" data-d="1" aria-label="Больше">+</button></div><button class="rm" data-rm="'+n+'">Удалить</button></div><div>'+money(i.price*i.q)+'</div></div>';}).join("");
+ $("dbody").innerHTML = cart.map(function(i,n){return '<div class="row"><div>'+cthumb(i)+i.brand+' '+i.name+'<small>Размер '+i.size+'</small><div class="qty"><button class="qb" data-qd="'+n+'" data-d="-1" aria-label="Меньше">−</button><span>'+i.q+'</span><button class="qb" data-qd="'+n+'" data-d="1" aria-label="Больше">+</button></div><button class="rm" data-rm="'+n+'">Удалить</button></div><div>'+money(i.price*i.q)+'</div></div>';}).join("");
  $("dfoot").innerHTML = '<div class="total"><span>Итого</span><span>'+money(total())+'</span></div><button class="add" id="tocheckout">Оформить заказ</button>';
 }
 function renderCheckout(){
@@ -415,8 +504,8 @@ function dlReceipt(b){
  cl.use("downloads").then(function(d){ if(!d){ b.textContent=hint; return; } d.save({filename:"pair-and-co-check.png",data:RCBLOB}).catch(function(){}); },function(){ b.textContent=hint; });
 }
 var gal={};
-function picHtml(p,i){
- if(p.img&&p.img.length) return '<img src="'+p.img[i||0]+'" alt="'+p.brand+' '+p.name+'" loading="lazy">';
+function picHtml(p,i,alt){
+ if(p.img&&p.img.length) return '<img src="'+p.img[i||0]+'" alt="'+p.brand+' '+p.name+'" loading="lazy">'+((alt&&p.img[1])?'<img class="alt" src="'+p.img[1]+'" alt="" loading="lazy">':'');
  return '<div class="ph" data-m="'+p.brand.charAt(0)+'"><span>'+p.brand+'</span><em>Фото скоро</em></div>';
 }
 var tmr;
@@ -428,7 +517,7 @@ function isFav(id){ return fav.indexOf(id)>-1; }
 function toggleFav(id){
  var i=fav.indexOf(id); if(i>-1) fav.splice(i,1); else fav.push(id);
  try{ localStorage.setItem("fav",JSON.stringify(fav)); }catch(e){}
- document.querySelectorAll('.fav[data-fav="'+id+'"]').forEach(function(b){ b.classList.toggle("on",isFav(id)); b.setAttribute("aria-pressed",isFav(id)); });
+ document.querySelectorAll('.fav[data-fav="'+id+'"]').forEach(function(b){ b.classList.toggle("on",isFav(id)); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); b.setAttribute("aria-pressed",isFav(id)); });
  if(filter==="♥ Избранное") renderGrid();
  if(!$("pm").hidden) openProduct(id);
 }
@@ -460,6 +549,28 @@ var orders=[]; try{ orders=JSON.parse(localStorage.getItem("orders")||"[]"); }ca
 function saveOrder(no,text,sum){ orders.unshift({no:no,text:text,sum:sum}); orders=orders.slice(0,5); try{ localStorage.setItem("orders",JSON.stringify(orders)); }catch(e){} }
 function ordersHtml(){ if(!orders.length) return ""; return '<h3 class="pmh" style="margin-top:24px">Прошлые заказы</h3>'+orders.map(function(o,i){return '<div class="row"><div>'+o.no+'<small>'+money(o.sum)+'</small></div><button class="rm" data-ord="'+i+'">Открыть чек</button></div>';}).join(""); }
 function viewOrder(i){ var o=orders[i]; if(!o) return; $("dtitle").textContent="Чек "+o.no; $("dbody").innerHTML='<div class="done"><img class="rcimg" id="rcimg" alt="Чек"><p><button class="rm" id="dl">Скачать чек как фото</button></p><p><button class="rm" id="back0">← Назад</button></p></div>'; $("dfoot").innerHTML=""; showReceipt(o.text); }
+function renderBw(){ var br=PRODUCTS.map(function(p){return p.brand;}).filter(function(b,i,a){return a.indexOf(b)===i;}); $("bw").innerHTML=br.map(function(b){return '<button data-b="'+b+'" aria-pressed="'+(filter===b)+'">'+b+'</button>';}).join(""); }
+function cthumb(i){ var p=PRODUCTS.filter(function(x){return x.id===i.id;})[0]; return (p&&p.img&&p.img[0])?'<img class="ct" src="'+p.img[0]+'" alt="">':""; }
+function openLb(src){ $("lbimg").src=src; $("lb").hidden=false; }
+function closeLb(){ $("lb").hidden=true; }
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+ var c=document.createElement("canvas"); c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30"; c.width=innerWidth; c.height=innerHeight; document.body.appendChild(c);
+ var x=c.getContext("2d"), cols=["#cdf545","#5b3df5","#8b78ff","#ffffff","#e5365b"], ps=[];
+ for(var i=0;i<140;i++) ps.push({x:c.width/2+(Math.random()-.5)*120,y:c.height*.6,vx:(Math.random()-.5)*14,vy:-8-Math.random()*12,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+ var t0=performance.now();
+ function f(t){ var el=t-t0; x.clearRect(0,0,c.width,c.height); ps.forEach(function(p){ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.globalAlpha=Math.max(0,1-el/2600); x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); x.restore(); }); if(el<2600) requestAnimationFrame(f); else c.remove(); }
+ requestAnimationFrame(f);
+}
+var SZ=[[38,"24,0"],[39,"24,7"],[40,"25,3"],[41,"26,0"],[42,"26,7"],[43,"27,3"],[44,"28,0"],[45,"28,7"]];
+function acc(){ return '<div class="acc"><details><summary>Таблица размеров</summary><table class="szt"><tr><th>Размер (EU)</th><th>Длина стопы, см</th></tr>'+SZ.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join("")+'</table><p>Таблица ориентировочная: у разных брендов модели сидят чуть по-разному.</p></details><details><summary>Доставка и оплата</summary><p>Курьер по Тирасполю — 50 Р.П. В другие города — такси или экспресс-почта по тарифу. Оплата картой онлайн или при получении.</p></details><details><summary>Как оформить заказ</summary><p>Выберите размер, добавьте пару в корзину и оформите заказ. Чек-фото отправьте нам в Telegram, и мы подтвердим заказ.</p></details></div>'; }
+var recent=[]; try{ recent=JSON.parse(localStorage.getItem("recent")||"[]"); }catch(e){ recent=[]; }
+function pushRecent(id){ recent=[id].concat(recent.filter(function(x){return x!==id;})).slice(0,6); try{ localStorage.setItem("recent",JSON.stringify(recent)); }catch(e){} renderRecent(); }
+function miniCard(p){ return '<a class="mc" href="#model-'+p.id+'"><div class="mcp" style="--t:'+p.t+'">'+picHtml(p,0)+'</div><b>'+p.brand+'</b><span>'+p.name+'</span><i>'+money(p.price)+'</i></a>'; }
+function renderRecent(){ var ps=recent.map(function(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}).filter(Boolean); $("recent").innerHTML=ps.length?'<h2 class="sec" style="font-size:clamp(20px,3vw,30px)">Вы смотрели</h2><div class="rail">'+ps.map(miniCard).join("")+'</div>':""; }
+function renderRail(){ var ps=PRODUCTS.filter(function(p){ var n=have(p).length; return n>0&&n<=4; }); $("rail").innerHTML=ps.length?'<h2 class="sec" style="margin-top:40px">Успейте: последние размеры</h2><div class="rail">'+ps.map(miniCard).join("")+'</div>':""; }
+function markSold(){ cart.forEach(function(i){ var k=i.id+"-"+i.size; sold[k]=(sold[k]||0)+i.q; delete picked[i.id]; }); try{ localStorage.setItem("sold",JSON.stringify(sold)); }catch(e){} renderGrid(); renderRail(); }
+function lastNote(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0], n=left(p,picked[id]); say(id,n===1?"Последняя пара этого размера":(n>1?"В наличии пар: "+n:"")); }
 function say(id,t){ ["m","mm"].forEach(function(k){ var el=$(k+id); if(el) el.textContent=t; }); }
 function closeProduct(){ $("pm").hidden=true; document.body.style.overflow=""; }
 function openProduct(id){
@@ -471,8 +582,8 @@ function openProduct(id){
  $("pmbody").innerHTML='<div><div class="pmpic" style="--t:'+p.t+'">'+pic+'</div>'+th+'</div><div class="pmi"><div class="brand">'+p.brand+'</div><h2 class="name" style="font-size:32px">'+p.name+'</h2><div class="price" style="font-size:26px">'+money(p.price)+'</div>'
   +'<div class="acts"><button class="act" data-fav="'+p.id+'">'+(isFav(p.id)?"♥ В избранном":"♡ В избранное")+'</button><button class="act" data-share="'+p.id+'">Поделиться</button></div><h3 class="pmh">Размер</h3><div class="sizes" role="group" aria-label="Размер">'+sizeBtns(p)+'</div><div class="msg" id="mm'+p.id+'"></div>'
   +'<button class="add" data-add="'+p.id+'"'+(ok?'':' disabled')+'>'+(ok?'Добавить в корзину':'Нет в наличии')+'</button>'
-  +'<dl class="spec"><dt>Бренд</dt><dd>'+p.brand+'</dd><dt>В наличии</dt><dd>'+(ok?h.join(", "):"всё раскупили")+'</dd><dt>Доставка</dt><dd>Курьер, такси или экспресс-почта в другие города</dd><dt>Оплата</dt><dd>Картой онлайн или при получении</dd></dl>'+similar(p)+'</div>';
- $("pm").hidden=false; document.body.style.overflow="hidden";
+  +'<dl class="spec"><dt>Бренд</dt><dd>'+p.brand+'</dd><dt>В наличии</dt><dd>'+(ok?h.map(function(s){return s+" ("+left(p,s)+" шт.)";}).join(", "):"всё раскупили")+'</dd><dt>Доставка</dt><dd>Курьер, такси или экспресс-почта в другие города</dd><dt>Оплата</dt><dd>Картой онлайн или при получении</dd></dl>'+acc()+similar(p)+'</div>';
+ $("pm").hidden=false; document.body.style.overflow="hidden"; $("crumb").textContent=p.brand+" / "+p.name; pushRecent(id);
 }
 function routeP(){ var m=/^#model-(\d+)$/.exec(location.hash); if(m){ openProduct(+m[1]); $("pm").scrollTop=0; } else closeProduct(); }
 function copyRc(b){ var t=$("rc").textContent; try{ navigator.clipboard.writeText(t).then(function(){b.textContent="Чек скопирован";},function(){b.textContent="Скопируйте чек вручную";}); }catch(e){ b.textContent="Скопируйте чек вручную"; } }
@@ -486,10 +597,10 @@ function place(){
  var lines=cart.map(function(i,n){return (n+1)+". "+i.brand+" "+i.name+", размер "+i.size+" × "+i.q+" = "+money(i.price*i.q);});
  var text=["Pair & Co — ЧЕК № "+no,"Дата: "+now.toLocaleString("ru-RU")].concat(lines,["Товары: "+money(sum),"Доставка ("+sh.name+"): "+(sh.fee?money(sh.fee):sh.short),"ИТОГО: "+money(sum+sh.fee)+(sh.short&&!sh.fee?" + "+sh.short:""),"Оплата: "+(d.pay==="card"?"картой онлайн":"при получении"),"Код проверки: "+sign(no,sum+sh.fee,normPhone(d.phone)),"Имя: "+d.name,"Тел.: "+normPhone(d.phone),"Адрес: "+d.addr,"Связь: "+d.via]).join("\n");
  var link="https://t.me/"+TG+"?text="+encodeURIComponent(text);
- saveOrder(no,text,sum+sh.fee); cart=[]; save(); count();
+ saveOrder(no,text,sum+sh.fee); markSold(); cart=[]; save(); count();
  $("dtitle").textContent="Заказ принят";
  $("dbody").innerHTML='<div class="done"><h3>Чек готов</h3><p>Сохраните чек как фото и отправьте его в Telegram @'+TG+', чтобы мы подтвердили заказ'+(d.pay==="card"?' и прислали данные для оплаты картой.':'.')+'</p><img class="rcimg" id="rcimg" alt="Чек Pair &amp; Co"><a class="add" style="display:block;text-align:center;text-decoration:none;color:var(--accent-ink)" href="'+link+'" target="_blank" rel="noopener">Открыть Telegram с готовым текстом</a><p><button class="rm" id="dl">Скачать чек как фото</button></p><p class="msg">Фото чека нужно приложить к сообщению в Telegram. На телефоне можно нажать на чек и удерживать, затем «Сохранить».</p></div>';
- showReceipt(text); $("dfoot").innerHTML="";
+ showReceipt(text); $("dfoot").innerHTML=""; confetti();
 }
 function placeOld(){
  var f = $("f"), d = {name:f.name.value.trim(),phone:f.phone.value.trim(),addr:f.addr.value.trim(),via:f.via.value,pay:f.pay.value};
@@ -507,18 +618,19 @@ document.addEventListener("click", function(e){
  if(t.dataset.gp){ var gp=+t.dataset.gp, q=PRODUCTS.filter(function(x){return x.id===gp;})[0], c=q.img.length; gal[gp]=((gal[gp]||0)+(+t.dataset.g)+c)%c; openProduct(gp); }
  else if(t.dataset.gt){ gal[+t.dataset.gt]=+t.dataset.g; openProduct(+t.dataset.gt); }
  else if(t.dataset.b){ filter = t.dataset.b; renderFilters(); renderGrid(); }
- else if(t.dataset.s){ picked[t.dataset.p] = +t.dataset.s; renderGrid(); if(!$("pm").hidden) openProduct(+t.dataset.p); }
+ else if(t.dataset.s){ picked[t.dataset.p] = +t.dataset.s; renderGrid(); if(!$("pm").hidden) openProduct(+t.dataset.p); lastNote(+t.dataset.p); }
  else if(t.dataset.add){
   var p = PRODUCTS.filter(function(x){return x.id==t.dataset.add;})[0], s = picked[p.id];
   if(!s){ say(p.id,"Выберите размер."); return; }
   var ex = cart.filter(function(i){return i.id===p.id&&i.size===s;})[0];
+  if(((ex?ex.q:0)+1)>left(p,s)){ say(p.id,"Больше нет в наличии"); toast("Этот размер закончился или все пары уже в корзине"); return; }
   if(ex) ex.q++; else cart.push({id:p.id,brand:p.brand,name:p.name,price:p.price,size:s,q:1});
   save(); count(); var cb=document.querySelector(".cartbtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump"); say(p.id,"Добавлено в корзину."); toast("В корзине: "+p.brand+" "+p.name+", размер "+s);
  }
  else if(t.dataset.fav){ toggleFav(+t.dataset.fav); }
  else if(t.dataset.ord){ viewOrder(+t.dataset.ord); }
  else if(t.dataset.share){ shareModel(+t.dataset.share); }
- else if(t.dataset.qd){ var it=cart[+t.dataset.qd]; it.q=Math.min(9,it.q+(+t.dataset.d)); if(it.q<1) cart.splice(+t.dataset.qd,1); save(); count(); renderCart(); }
+ else if(t.dataset.qd){ var it=cart[+t.dataset.qd]; var pp=PRODUCTS.filter(function(x){return x.id===it.id;})[0]; it.q=Math.min(9,left(pp,it.size),it.q+(+t.dataset.d)); if(it.q<1) cart.splice(+t.dataset.qd,1); save(); count(); renderCart(); }
  else if(t.dataset.rm){ cart.splice(+t.dataset.rm,1); save(); count(); renderCart(); }
  else if(t.id==="tt") toggleTheme();
  else if(t.id==="open"||t.id==="open2"||t.id==="mopen") openDrawer();
@@ -541,12 +653,40 @@ document.documentElement.classList.add("js");
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12}):null;
 function reveal(){ document.querySelectorAll(".card:not(.in)").forEach(function(c,i){ if(!io){ c.classList.add("in"); return; } c.style.transitionDelay=((i%4)*60)+"ms"; io.observe(c); }); }
 new MutationObserver(reveal).observe($("catalog"),{childList:true});
-renderFilters(); renderGrid(); count(); reveal();
+renderFilters(); renderGrid(); count(); reveal(); renderRail(); renderRecent();
 $("q").addEventListener("input",function(){ q=this.value.trim().toLowerCase(); renderGrid(); });
 $("sortBy").addEventListener("change",function(){ sortBy=this.value; renderGrid(); });
 $("sizeF").addEventListener("change",function(){ sizeF=+this.value; renderGrid(); });
+(function(){
+ var rm=matchMedia("(prefers-reduced-motion:reduce)").matches, h=document.querySelector(".hero h1"), hero=document.querySelector(".hero");
+ if(h&&!rm){ h.innerHTML=h.textContent.split(" ").map(function(w,i){return '<span class="w" style="animation-delay:'+(.05+i*.14)+'s">'+w+'</span>';}).join(" "); }
+ if(hero&&!rm){
+  hero.addEventListener("pointermove",function(e){ var r=hero.getBoundingClientRect(); hero.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*60); hero.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*40); });
+  window.addEventListener("scroll",function(){ hero.style.setProperty("--sy",Math.min(window.scrollY,800)); },{passive:true});
+ }
+ var gl=$("glow");
+ if(gl&&!rm&&matchMedia("(hover:hover) and (pointer:fine)").matches){ document.addEventListener("pointermove",function(e){ gl.style.transform="translate("+(e.clientX-150)+"px,"+(e.clientY-150)+"px)"; gl.style.opacity=1; }); }
+ document.addEventListener("load",function(e){ if(e.target.tagName==="IMG") e.target.classList.add("loaded"); },true);
+ document.addEventListener("error",function(e){ if(e.target.tagName==="IMG") e.target.classList.add("loaded"); },true);
+ document.addEventListener("click",function(e){ var im=e.target.closest(".pmpic img"); if(im&&!e.target.closest(".gnav")) openLb(im.src); });
+ $("lb").addEventListener("click",closeLb);
+ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLb(); });
+ $("bw").addEventListener("click",function(e){ if(e.target.closest("button")) $("cat").scrollIntoView({behavior:"smooth",block:"start"}); });
+})();
+(function(){ var m=["Курьер по Тирасполю — 50 Р.П.","Чек сразу в Telegram","Размеры 38–45, доставка по ПМР"],i=0,el=$("annt"); if(!el||matchMedia("(prefers-reduced-motion:reduce)").matches) return; setInterval(function(){ el.style.opacity=0; setTimeout(function(){ i=(i+1)%m.length; el.textContent=m[i]; el.style.opacity=1; },300); },4000); })();
+var tl=$("tgl"); if(tl) tl.href="https://t.me/"+TG;
+var tb=$("top"); window.addEventListener("scroll",function(){ tb.hidden=window.scrollY<700; },{passive:true}); tb.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 try{ var th0=localStorage.getItem("theme"); if(th0) document.documentElement.setAttribute("data-theme",th0); }catch(e){}
 window.addEventListener("hashchange",routeP); routeP();
+(function(){
+ var b=document.querySelector(".badge"); if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+ var ang=0,spd=20,base=20,last=0; b.style.animation="none";
+ function boost(){ spd+=420; }
+ b.addEventListener("click",boost);
+ b.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); boost(); } });
+ function tick(t){ var dt=Math.min((t-last)/1000||0,.1); last=t; spd+=(base-spd)*Math.min(1,dt*0.9); ang=(ang+spd*dt)%360; b.style.transform="rotate("+ang+"deg)"; requestAnimationFrame(tick); }
+ requestAnimationFrame(tick);
+})();
 document.addEventListener("click",function(e){ var c=e.target.closest(".card .pic"); if(c){ location.hash="model-"+c.closest(".card").dataset.id; } });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("pm").hidden){ location.hash=""; } });
 var tx=0; $("pmbody").addEventListener("touchstart",function(e){ tx=e.changedTouches[0].clientX; },{passive:true});
